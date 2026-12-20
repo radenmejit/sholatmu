@@ -1,0 +1,956 @@
+
+/* =========================================
+   1. VARIABEL WARNA DAN PENGATURAN DASAR
+========================================= */
+
+:root {
+    /* Ganti warna website pada bagian ini */
+    --primary: #102b50;
+    --secondary: #1769aa;
+    --accent: #f4b942;
+
+    --background: #f5f8fc;
+    --surface: #ffffff;
+    --soft-blue: #eaf2fb;
+
+    --text: #172b45;
+    --muted: #64748b;
+
+    --border: #e1e8f0;
+    --shadow: 0 10px 30px rgba(16, 43, 80, 0.08);
+
+    --radius: 18px;
+    --container: 1140px;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(90%, var(--container));
+    margin: auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-light {
+    background: var(--soft-blue);
+}
+
+/* =========================================
+   2. NAVBAR
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--soft-blue);
+    border-radius: 12px;
+    color: var(--secondary);
+}
+
+.brand-accent {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: var(--soft-blue);
+    color: var(--primary);
+    padding: 9px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+/* =========================================
+   3. TOMBOL
+========================================= */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(16, 43, 80, 0.15);
+}
+
+.button-primary:hover {
+    background: var(--secondary);
+}
+
+.button-outline {
+    color: var(--primary);
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.button-outline:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.button-accent {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.button-accent:hover {
+    background: #ffd16a;
+}
+
+/* =========================================
+   4. JUDUL SECTION
+========================================= */
+
+.section-kicker {
+    display: inline-block;
+    color: var(--secondary);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+}
+
+.section-heading {
+    max-width: 720px;
+    text-align: center;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2,
+.solution-content h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.25;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.section-heading p,
+.solution-content > p {
+    color: var(--muted);
+}
+
+/* =========================================
+   5. HERO
+========================================= */
+
+.hero {
+    background:
+        radial-gradient(circle at 90% 10%, #e2edfc, transparent 35%),
+        var(--background);
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.3rem, 5vw, 3.7rem);
+    line-height: 1.16;
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    max-width: 570px;
+    color: var(--muted);
+    margin-bottom: 27px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.hero-note span {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.hero-image {
+    padding: 12px;
+    background: var(--surface);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    transform: rotate(1deg);
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 17px;
+}
+
+/* =========================================
+   6. CARD MASALAH DAN FITUR
+========================================= */
+
+.card-grid {
+    display: grid;
+    gap: 22px;
+}
+
+.three-columns {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.info-card,
+.feature-card {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.info-card:hover,
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--secondary);
+}
+
+.card-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--soft-blue);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.info-card h3,
+.feature-card h3 {
+    color: var(--primary);
+    font-size: 1.08rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.info-card p,
+.feature-card p {
+    color: var(--muted);
+    font-size: 0.91rem;
+}
+
+.target-note {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* =========================================
+   7. SOLUSI
+========================================= */
+
+.solution-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.solution-image {
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+}
+
+.solution-image img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+.solution-content h3 {
+    color: var(--primary);
+    margin: 22px 0 8px;
+}
+
+.benefit-list {
+    list-style: none;
+    margin: 22px 0;
+}
+
+.benefit-list li {
+    padding: 8px 0;
+    color: var(--muted);
+}
+
+.benefit-list li::first-letter {
+    color: var(--secondary);
+}
+
+.text-link {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--secondary);
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    transform: translateX(5px);
+}
+
+/* =========================================
+   8. FITUR
+========================================= */
+
+.feature-card {
+    min-height: 230px;
+}
+
+/* =========================================
+   9. AKSES PRODUK
+========================================= */
+
+.access-section {
+    background: var(--background);
+}
+
+.access-card {
+    position: relative;
+    overflow: hidden;
+    padding: 55px;
+    border-radius: 25px;
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.access-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+}
+
+.access-content .section-kicker {
+    color: var(--accent);
+}
+
+.access-content h2 {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height: 1.2;
+    margin-bottom: 17px;
+}
+
+.access-content p {
+    color: #d5dfed;
+    margin-bottom: 25px;
+}
+
+.access-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+}
+
+.access-back {
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.access-back:hover {
+    color: var(--accent);
+}
+
+.access-decoration {
+    position: absolute;
+    right: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13rem;
+    color: rgba(255, 255, 255, 0.07);
+}
+
+/* =========================================
+   10. TIM
+========================================= */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.team-card {
+    text-align: center;
+    padding: 23px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-card img {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--soft-blue);
+}
+
+.team-card h3 {
+    color: var(--primary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.team-card p {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.site-footer {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 50px 0 25px;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-brand {
+    color: #ffffff;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.footer-content > p {
+    color: #d5dfed;
+    margin: 9px 0;
+}
+
+.footer-meta {
+    font-size: 0.85rem;
+}
+
+.copyright {
+    padding-top: 22px;
+    margin-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: #b9c9dc;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   12. ANIMASI SCROLL
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   13. FALLBACK GAMBAR
+========================================= */
+
+.image-fallback {
+    min-height: 180px;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--soft-blue);
+    border-radius: 14px;
+}
+
+/* =========================================
+   14. HALAMAN BELAJAR
+========================================= */
+
+.learning-hero {
+    padding: 65px 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #ffffff;
+}
+
+.learning-hero .section-kicker {
+    color: var(--accent);
+}
+
+.learning-hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.learning-hero p {
+    max-width: 760px;
+    color: #e0eaf5;
+}
+
+.learning-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+    padding-top: 45px;
+    padding-bottom: 65px;
+}
+
+.lesson-sidebar {
+    position: sticky;
+    top: 100px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.lesson-sidebar h2 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+.lesson-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lesson-link {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 0.87rem;
+    font-weight: 700;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lesson-link:hover,
+.lesson-link.active {
+    background: var(--soft-blue);
+    color: var(--secondary);
+}
+
+.lesson-content {
+    min-width: 0;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.lesson-content h2 {
+    color: var(--primary);
+    font-size: 1.7rem;
+    line-height: 1.35;
+    margin: 12px 0 18px;
+}
+
+.lesson-content h3 {
+    color: var(--primary);
+    margin: 25px 0 12px;
+}
+
+.lesson-content p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.lesson-content ol {
+    padding-left: 23px;
+    color: var(--muted);
+}
+
+.lesson-content li {
+    padding: 5px 0;
+}
+
+.lesson-label {
+    color: var(--secondary);
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    font-size: 0.75rem;
+}
+
+.lesson-intro {
+    padding: 25px;
+    margin-bottom: 35px;
+    background: var(--soft-blue);
+    border-radius: 15px;
+}
+
+.lesson-intro h2 {
+    margin-top: 10px;
+}
+
+.chapter {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 100px;
+}
+
+.chapter:last-child {
+    border-bottom: 0;
+}
+
+.chapter-number {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 20px;
+    background: var(--soft-blue);
+    color: var(--secondary);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.chapter-description {
+    margin-bottom: 22px;
+}
+
+.canva-box,
+.lesson-placeholder {
+    padding: 28px;
+    text-align: center;
+    background: var(--soft-blue);
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+}
+
+.canva-icon {
+    font-size: 2.7rem;
+    margin-bottom: 10px;
+}
+
+.canva-box h3 {
+    margin-top: 0;
+}
+
+.canva-box .button {
+    margin-top: 10px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.video-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.video-card h3 {
+    margin: 0;
+    padding: 15px;
+    font-size: 1rem;
+}
+
+.video-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.video-card p {
+    padding: 13px 15px;
+    font-size: 0.86rem;
+    margin: 0;
+}
+
+.lesson-placeholder {
+    margin-top: 30px;
+}
+
+.lesson-placeholder .button {
+    margin-top: 12px;
+}
+
+/* =========================================
+   15. RESPONSIVE TABLET DAN HP
+========================================= */
+
+@media (max-width: 900px) {
+
+    .hero-grid,
+    .solution-grid {
+        gap: 30px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .learning-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .three-columns {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 5%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 5px;
+    }
+
+    .hero-grid,
+    .solution-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-image {
+        order: 2;
+    }
+
+    .hero-content h1 {
+        font-size: 2.45rem;
+    }
+
+    .three-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .access-card {
+        padding: 32px 25px;
+    }
+
+    .access-decoration {
+        right: 10px;
+        font-size: 8rem;
+    }
+
+    .learning-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 25px;
+    }
+
+    .lesson-sidebar {
+        position: static;
+    }
+
+    .lesson-content {
+        padding: 22px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions,
+    .access-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+}
+
+/* Mengurangi animasi jika pengguna mengaktifkan
+   pengaturan reduce motion pada perangkat */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
